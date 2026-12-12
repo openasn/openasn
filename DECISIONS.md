@@ -1351,7 +1351,11 @@ routing drafts into review; it is written nowhere). (v) Whether the
 
 ## D-SRC-4 — X4B's generated lists leave the core; OpenASN expands X4B's hand-curated inputs itself (2026-11-12)
 
-**Status: proposed in a reviewed PR; the owner decides.** This extends
+**Status: applied 2026-12-12 by the pass coordinator, not yet read by the owner.**
+It was applied under the owner's standing instruction for that pass ("fix EVERYTHING in
+OpenASN", given while away ~8h). The owner may reverse it: revert openasn/openasn#50 and
+openasn/openasn-pipeline#9, then re-pin with `rake licenses:pin ONLY=x4bnet-lists_vpn` in a
+reviewed PR. This extends
 D-SRC-3, where X4B's `output/` lists were an upper bound cut back to what
 X4B's first-party inputs justify. Under this decision the output lists are
 not read at all.

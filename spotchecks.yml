@@ -507,9 +507,14 @@ checks:
   - ip: "240c:ca0d::10"
     expect: education
     rule: asn_category
-    asn: 4538
+    asn: 24363
     gem_sources: [asn_category]
-    note: "CERNET v6"
+    # 2026-12-12: RouteViews (slots 20261112.1600 and 20261212.1200) sees 240c:ca0d::/32 originated by
+    # AS24363 "CERNET2 IX at Shandong University" (APNIC RDAP, CERNET Center), no longer AS4538; G5 has
+    # failed on this row since 2026-10-23. Same network, so the education expectation stands, via the
+    # AS24363/AS23910 corrections.yml entries. The /32 is low-visibility (~10 RIS peers); if it drops
+    # out, the probe falls to 240c:c000::/20 (AS23910, CERNET2) and only `asn:` needs revisiting.
+    note: "CERNET v6 (CERNET2)"
   - ip: "28.6.0.10"
     expect: government
     rule: asn_category

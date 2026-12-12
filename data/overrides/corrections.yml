@@ -441,3 +441,16 @@
   reason: "AFRINIC registers AS327708 to 'Airtel Rwanda Ltd' (rw.airtel.com contacts) and the AS announces 197.157.128.0/18, allocated to Airtel Rwanda (ORG-ARL2-AFRINIC, country RW), plus sibling Airtel opco blocks (Niger, Congo, Malawi, Kenya, Seychelles; 41.77.6.0/24 Zambia is descr 'Pool Used for Internet browsing'). APNIC measures 945k end users, Rwanda's #2 AS (28.9%), so humans sit behind it even though it also works as Airtel Africa's group backbone (role stays midsize_transit). Mixed, so not mobile_carrier. category=hosting is wrong."
   source_url: "https://rdap.afrinic.net/rdap/autnum/327708"
   date: 2026-11-12
+# --- CERNET2 (2026-12-12): the CERNET v6 spot row (240c:ca0d::10) has failed G5 since 2026-10-23 ---
+
+23910:
+  category: education_research
+  reason: "AS23910 is CERNET2, the IPv6 backbone of the China Education and Research Network: APNIC registers it as 'China Next Generation Internet CERNET2', contacts CERNET Center / Tsinghua University, remark 'Multihome portion of CERNET'; upstream labels it hosting while CERNET's AS4538 is education_research."
+  source_url: "https://rdap.apnic.net/autnum/23910"
+  date: 2026-12-12
+
+24363:
+  category: education_research
+  reason: "AS24363 is the CERNET2 exchange at Shandong University: APNIC registers it as 'CERNET2 IX at Shandong University', contacts CERNET Center / Tsinghua University, remark 'Multihome member of CERNET'; upstream labels it hosting."
+  source_url: "https://rdap.apnic.net/autnum/24363"
+  date: 2026-12-12

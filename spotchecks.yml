@@ -462,6 +462,36 @@ checks:
     asn: 13188
     gem_sources: [asn_category]
     note: "Triolan AS13188 (UA cable/broadband ISP), 37.57.48.0/21 (netname TRIOLAN). Guards the same-name trap: the RIPE registrant is 'CONTENT DELIVERY NETWORK LTD', which looks like a CDN. Added 2026-11-12; pre-fix lookup was hosting/asn_category/AS13188 with no flag bits."
+  - ip: "179.176.0.10"
+    expect: residential_isp
+    rule: asn_category
+    asn: 18881
+    gem_sources: [asn_category]
+    note: "Vivo / Telefônica Brasil AS18881 (BR), 179.176.0.0/13 (rDNS N.dynamic.adsl.gvt.net.br). Added 2026-12-12 with its corrections.yml entry: ipverse moved AS18881 to hosting/content_network after the 2026-10-18 pin, so the 2026-12-12 build answered :hosting for 4.6M IPv4 addresses of Brazilian home broadband (APNIC: 4.56M users). Pre-fix lookup on build 2026-12-12T15:59:00Z was hosting/asn_category/AS18881 with no flag bits. The first Brazil eyeball row on the panel outside V.tal."
+  - ip: "177.89.0.10"
+    expect: residential_isp
+    rule: asn_category
+    asn: 28220
+    gem_sources: [asn_category]
+    note: "Alares AS28220 (BR fibre ISP), 177.89.0.0/16 (rDNS N-N-N-N.alares.network). Added 2026-12-12 with its corrections.yml entry (upstream isp -> hosting after 2026-10-18; APNIC: 1.25M users). Pre-fix lookup on build 2026-12-12T15:59:00Z was hosting/asn_category/AS28220 with no flag bits."
+  - ip: "77.38.128.10"
+    expect: residential_isp
+    rule: asn_category
+    asn: 20910
+    gem_sources: [asn_category]
+    note: "Bite Latvija AS20910, 77.38.128.0/18 (netname BALTKOM, 'BALTCOM Broadband Customers'). Added 2026-12-12 with its corrections.yml entry (upstream isp -> hosting after 2026-10-18; APNIC: 108k users). Deliberately residential_isp, not mobile: the AS carries cable/fibre broadband pools. Pre-fix lookup on build 2026-12-12T15:59:00Z was hosting/asn_category/AS20910 with no flag bits."
+  - ip: "86.32.0.10"
+    expect: residential_isp
+    rule: asn_category
+    asn: 205714
+    gem_sources: [asn_category]
+    note: "Telemach Hrvatska AS205714 (ex-Tele2 Croatia), 86.32.0.0/15 (netname HR-TELEMACH-20050415). Added 2026-12-12 with its corrections.yml entry (upstream isp -> hosting after 2026-10-18; APNIC: 365k users, Croatia #3). Converged mobile + optical operator, so residential_isp, not mobile. Pre-fix lookup on build 2026-12-12T15:59:00Z was hosting/asn_category/AS205714 with no flag bits."
+  - ip: "213.231.0.10"
+    expect: residential_isp
+    rule: asn_category
+    asn: 34661
+    gem_sources: [asn_category]
+    note: "Briz AS34661 (Odesa cable ISP), 213.231.0.0/19 (netname BRIZ 'Docsis broadband'). Added 2026-12-12 with its corrections.yml entry (upstream isp -> business after 2026-10-18; APNIC: 136k users). Pre-fix lookup on build 2026-12-12T15:59:00Z was business/asn_category/AS34661 with no flag bits."
 
   # --- business / education / government — category verdicts ---
   - ip: "81.9.5.10"

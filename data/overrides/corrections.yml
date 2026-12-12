@@ -454,3 +454,57 @@
   reason: "AS24363 is the CERNET2 exchange at Shandong University: APNIC registers it as 'CERNET2 IX at Shandong University', contacts CERNET Center / Tsinghua University, remark 'Multihome member of CERNET'; upstream labels it hosting."
   source_url: "https://rdap.apnic.net/autnum/24363"
   date: 2026-12-12
+
+# ============== Sweep 2026-12-12 (eyeball networks re-labelled by upstream since the 2026-10-18 pin) ==============
+# Surfaced by the build-to-build diff (openasn-pipeline `rake diff`, v2026.10.18 -> latest 2026-12-12T15:59:00Z):
+# for each ASN below, ipverse as-metadata changed the category between those builds (isp -> hosting or
+# isp -> business), no OpenASN override touches it, and the verdict of its whole space flipped away from
+# residential_isp. Each was checked on 2026-12-12 against (1) the RIR record of the ASN, (2) RIR netnames
+# and reverse DNS of its largest announced blocks, (3) the operator's own site where it was reachable, and
+# (4) APNIC's per-AS user estimate (stats.labs.apnic.net/cgi-bin/aspop, data dated 2026-12-10). category=isp
+# only, never network_role (same reasoning as the 2026-09-05 block). None of these ASNs carries a flag bit or
+# sits in the X4B range overlays for the sampled space, so the correction takes effect. Mixed-use ASNs are
+# labelled by what most of their space and measured users are; dedicated datacenter sub-ranges stay caught
+# by the X4B overlay. Full triage: openasn-marketing research/dataset/2026-12-12-verdict-flips-triage.md.
+
+18881:
+  category: isp
+  reason: "registro.br registers AS18881 to 'TELEFÔNICA BRASIL S.A' (CNPJ 02.558.157/0001-62), the Vivo fixed-broadband AS (ex-GVT). Its largest blocks are subscriber space by rDNS: 179.176.0.3 -> 179.176.0.3.dynamic.adsl.gvt.net.br, 191.30.0.3 -> 191.30.0.3.dynamic.adsl.gvt.net.br, 177.16.0.3 -> static.host.gvt.net.br (business lines). APNIC measures 4.56M end users (Brazil #5). Upstream moved it from isp/access_provider to hosting/content_network after 2026-10-18, which turned 4.6M IPv4 addresses of Brazilian home connections into :hosting. category=hosting is wrong."
+  source_url: "https://rdap.registro.br/autnum/18881"
+  date: 2026-12-12
+
+28220:
+  category: isp
+  reason: "registro.br registers AS28220 to 'ALARES INTERNET S/A' (CNPJ 02.952.192/0001-61, network admin 'Cabo Telecom'), a Brazilian fibre broadband provider. Sampled blocks resolve to subscriber-style rDNS under alares.network (177-89-0-3.alares.network, 179-190-128-3.alares.network, 187-61-128-3.alares.network, 189-124-128-3.alares.network). APNIC measures 1.25M end users (Brazil #14). Upstream moved it from isp to hosting after 2026-10-18. category=hosting is wrong."
+  source_url: "https://rdap.registro.br/autnum/28220"
+  date: 2026-12-12
+
+20910:
+  category: isp
+  reason: "RIPE registers AS20910 (BALTKOM-AS) to SIA 'BITE Latvija'. Its blocks are netname BALTKOM, remark 'BALTCOM Broadband Customers' (77.38.128.0/18, 89.201.0.0/21, 94.30.128.0/18). bite.lv sells mobile, optical home internet ('Optiskais mājas internets') and 5G home internet. APNIC measures 108k end users (Latvia #6). Upstream moved it from isp/access_provider to hosting after 2026-10-18. Mixed fixed and mobile, so not mobile_carrier. category=hosting is wrong."
+  source_url: "https://www.bite.lv/lv"
+  date: 2026-12-12
+
+205714:
+  category: isp
+  reason: "RIPE registers AS205714 (as-name tele2hr) to 'Telemach Hrvatska d.o.o.' (ex-Tele2 Croatia); it announces 86.32.0.0/15 (netname HR-TELEMACH-20050415). telemach.hr sells mobile plans, mobile internet and optical home internet ('mobilni paketi, EON paketi, optički internet'). APNIC measures 365k end users (Croatia #3, 14.3%). Upstream moved it from isp/access_provider to hosting after 2026-10-18. category=hosting is wrong."
+  source_url: "https://telemach.hr/"
+  date: 2026-12-12
+
+34661:
+  category: isp
+  reason: "RIPE registers AS34661 (BREEZE-NETWORK) to TOV TRK 'Briz'; briz.ua describes itself as an internet provider in Odesa selling home internet and digital TV ('інтернет-провайдер в Одесі: підключити інтернет і цифрове ТБ'). 213.231.0.0/19 is netname BRIZ 'Docsis broadband'; sampled rDNS is N.pool.breezein.net. APNIC measures 136k end users. Upstream moved it from isp/access_provider to business after 2026-10-18. category=business is wrong."
+  source_url: "https://www.briz.ua/"
+  date: 2026-12-12
+
+18859:
+  category: isp
+  reason: "ARIN registers AS18859 (GVEC-NET) to GVEC.net, LLC; gvec.net sells 'residential and commercial internet' (GVEC Fiber) in South Central Texas. Its blocks include NET-38-67-32-0-1 'GVEC-CGNT-NET-2' (a subscriber CGNAT pool); one /19 is 'GVEC-SVR-HOSTING-1'. APNIC measures 53k end users. Upstream moved it from isp/access_provider to business after 2026-10-18. category=business is wrong for most of its space."
+  source_url: "https://www.gvec.net/"
+  date: 2026-12-12
+
+29492:
+  category: isp
+  reason: "RIPE registers AS29492 (EIDSIVA-ASN) to EIDSIVA DIGITAL AS; 95.169.32.0/20 is netname EIDSIVA 'Broadband Access' and sampled rDNS is ip-N.eidsiva.net. eidsiva.no sells fibre and TV to homes ('Få lynrask fiber og TV hjemme'). APNIC measures 11.7k end users. Upstream moved it from isp/access_provider to hosting after 2026-10-18. It also sells dark fibre between data centres, which does not make its subscriber space hosting. category=hosting is wrong."
+  source_url: "https://rdap.db.ripe.net/ip/95.169.32.0"
+  date: 2026-12-12

@@ -332,3 +332,17 @@
   reason: "Lightpath sells enterprise, carrier and government fiber (its own site lists enterprise, carrier, E-Rate, government and healthcare markets, no consumer service); upstream labels it a consumer ISP."
   source_url: "https://www.lightpathfiber.com/"
   date: 2026-10-10
+
+# --- CERNET2 (2026-12-12): the CERNET v6 spot row (240c:ca0d::10) has failed G5 since 2026-10-23 ---
+
+23910:
+  category: education_research
+  reason: "AS23910 is CERNET2, the IPv6 backbone of the China Education and Research Network: APNIC registers it as 'China Next Generation Internet CERNET2', contacts CERNET Center / Tsinghua University, remark 'Multihome portion of CERNET'; upstream labels it hosting while CERNET's AS4538 is education_research."
+  source_url: "https://rdap.apnic.net/autnum/23910"
+  date: 2026-12-12
+
+24363:
+  category: education_research
+  reason: "AS24363 is the CERNET2 exchange at Shandong University: APNIC registers it as 'CERNET2 IX at Shandong University', contacts CERNET Center / Tsinghua University, remark 'Multihome member of CERNET'; upstream labels it hosting."
+  source_url: "https://rdap.apnic.net/autnum/24363"
+  date: 2026-12-12

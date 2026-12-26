@@ -12,6 +12,7 @@
 # has the bug; fix it here, and keep both in sync when the rules evolve.
 #
 # Rules enforced:
+#   * every curated key must be in the public ASN namespace.
 #   * overrides/*.txt lines: `AS<number>  # comment` where the comment
 #     contains a source URL (or `src:`) — provenance is non-negotiable.
 #   * no ASN may appear in eyeball_confirm.txt AND an infrastructure list.
@@ -37,6 +38,15 @@ FAILURES = []
 
 def fail_check(msg) = FAILURES << msg
 
+# Mirror OpenASNPipeline::Asn.public_number? and the backbone filter.
+# https://www.iana.org/assignments/as-numbers/as-numbers.xhtml
+# This checks the namespace only. A number in range may still be unassigned.
+def check_asn(asn, location)
+  return if asn.between?(1, 4_199_999_999) && asn != 23_456 && !(64_496..131_071).cover?(asn)
+
+  fail_check("#{location}: AS#{asn} is outside the public ASN namespace")
+end
+
 # --- overrides/*.txt ---------------------------------------------------------
 
 FLAG_FILES = %w[vpn_provider hosting_extra mobile_carrier enterprise_gateway cdn eyeball_confirm].freeze
@@ -56,6 +66,7 @@ FLAG_FILES.each do |name|
       next
     end
     asn, comment = m[1].to_i, m[2]
+    check_asn(asn, "#{name}.txt:#{lineno}")
     unless comment.match?(%r{https?://|\bsrc:}i)
       fail_check("#{name}.txt:#{lineno}: AS#{asn} has no source URL in its comment — every line must be traceable")
     end
@@ -95,6 +106,7 @@ if File.exist?(org_names_path)
       next
     end
     asn, name, comment = m[1].to_i, m[2], m[3]
+    check_asn(asn, "org_names.txt:#{lineno}")
     fail_check("org_names.txt:#{lineno}: AS#{asn} name longer than 200 chars") if name.length > 200
     url = comment[%r{https?://\S+}]
     if url.nil?
@@ -134,6 +146,7 @@ if File.exist?(countries_path)
       next
     end
     asn, cc, comment = m[1].to_i, m[2], m[3]
+    check_asn(asn, "asn_country.txt:#{lineno}")
     unless cc == "--" || (cc.match?(/\A[A-Z]{2}\z/) && !NOT_COUNTRY_CODES.include?(cc))
       fail_check("asn_country.txt:#{lineno}: AS#{asn} #{cc.inspect} is not an ISO 3166-1 alpha-2 country code (or `--`)")
     end
@@ -169,7 +182,11 @@ corrections_path = File.join(ROOT, "data", "overrides", "corrections.yml")
 if File.exist?(corrections_path)
   begin
     (YAML.safe_load_file(corrections_path, permitted_classes: [Date]) || {}).each do |asn, fields|
-      fail_check("corrections.yml: key #{asn.inspect} is not an integer ASN") unless asn.is_a?(Integer)
+      if asn.is_a?(Integer)
+        check_asn(asn, "corrections.yml")
+      else
+        fail_check("corrections.yml: key #{asn.inspect} is not an integer ASN")
+      end
       %w[reason source_url date].each do |req|
         fail_check("corrections.yml: AS#{asn} missing `#{req}`") if fields[req].to_s.empty?
       end

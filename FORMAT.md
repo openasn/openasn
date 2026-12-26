@@ -69,10 +69,11 @@ Category/role values come from ipverse as-metadata after applying
 
 ## Layers 2–4 — vpn / dc / relay overlays
 
-Anonymous merged ranges (adjacent and overlapping input ranges are
-coalesced). Overlap between layers is expected and meaningful — the VPN and
-DC overlays are independent signals, never a hierarchy (measured: only
-~70% of VPN-listed space is inside the DC list).
+These layers store merged ranges. OpenASN combines adjacent or overlapping
+intervals within each layer. It builds the VPN and data center layers from
+X4BNet's address and ASN lists, expanding network numbers against the routing
+backbone. A single address can match both layers. Check each separately to
+retain the evidence behind the winning label.
 
 | family | record layout | size |
 |---|---|---|
@@ -166,3 +167,46 @@ count of each artifact, plus per-source provenance (upstream URL, license,
 license-file SHA-256, fetched_at). Clients MUST verify the SHA-256 of a
 downloaded artifact against the manifest before atomically swapping it in.
 `SHA256SUMS` (sha256sum -c compatible) is provided for humans and shell.
+
+### Source checks
+
+Each `sources[]` entry retains its `id`, `url`, `license`, `license_sha256` and
+`fetched_at`. The last field records the oldest known full download among
+a source's inputs. The local `openasn-overrides` checkout uses the build ID.
+The optional `ipverse-as-ip-blocks` source has no single fetch date and keeps
+a null `fetched_at`. None of these dates describes when the publisher
+originally wrote the data.
+
+Builds that record checks add three fields together. Older releases can
+omit all three. Readers should ignore unfamiliar fields.
+
+- **`checked_at`** is the oldest of the last successful HTTP checks for
+  the inputs used. A 200 downloads bytes. A 304 confirms the cached copy
+  after a conditional request. If any check time is missing, or there are
+  no recorded inputs, this field is null.
+- **`cache_status`** describes how this build obtained the data. A prior
+  check can still appear after an outage, so read both fields together.
+- **`inputs`** lists the files used, sorted by relative cache `key`. Each
+  record has `key`, `fetched_at`, `checked_at`, `sha256` and `cache_status`.
+  File dates are UTC timestamps such as `2026-12-26T09:59:02Z` or null.
+  The lowercase SHA-256 covers the bytes read and is null when unobserved.
+  A key identifies a cached input, never a URL to fetch. Optional prefix
+  files that returned 404 provide no input and have no row.
+
+| Status | Meaning for the source |
+|---|---|
+| `fallback` | At least one request failed and the build used a cached copy, possibly a RouteViews dump from an earlier slot. |
+| `unknown` | The build has no record for an input or used no files for this source. |
+| `offline` | The build used cached bytes without contacting the source. |
+| `revalidated` | The build confirmed every input and at least one was unchanged (304). |
+| `downloaded` | Every input was downloaded in full (200). |
+| `local` | The build read the OpenASN checkout. This status appears only on a source with an empty input list and null check time. |
+
+When files have different statuses, the first applicable row wins.
+For example, three confirmed X4BNet files and one cached after an error
+give the source `fallback`. Check the four input rows to see which one
+failed. In an offline build or a fallback, a check time is retained only
+for a previously confirmed copy of the same bytes.
+
+These fields describe the compiled data. A client's separately fetched
+Tier B lists have their own update history.

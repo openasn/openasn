@@ -142,11 +142,13 @@ change:
 
 - `org`: the CC0 name (`data/overrides/org_names.txt`, then Wikidata), or
   empty. Never a WHOIS description (DECISIONS.md D-SRC-2).
-- `country`: ISO 3166-1 alpha-2 of where the ASN's operator is based
-  (`data/overrides/asn_country.txt`, then Wikidata), or empty. Never a
-  registry country (D-SRC-2, country). Occupied and breakaway territories
-  carry the recognised state (UA, GE, MD, CY); Hong Kong and Macau carry HK
-  and MO.
+- `country` records where the ASN’s operator is based when known
+  (`data/overrides/asn_country.txt`, then Wikidata). Otherwise it is empty.
+  Values use ISO 3166-1 alpha-2 plus the [user-assigned code
+  XK](https://op.europa.eu/en/web/eu-vocabularies/countries-and-territories)
+  for Kosovo. It is independent of the registry country (D-SRC-2, country)
+  and cannot locate an IP address. Occupied and breakaway territories carry
+  the recognised state (UA, GE, MD, CY). Hong Kong and Macau carry HK and MO.
 - `category`, `network_role`, `openasn_flags`: the same values the flags
   word carries (layer 1 above); flags are `|`-separated names.
 

@@ -124,6 +124,11 @@ routing changes before touching the rules.
   A provider token in the same form parses as IPv6 and is clipped by the
   `::ffff:0:0/96` filter. Keep those behaviors coordinated if the filter
   ever changes.
+- **Zones and brackets.** Pass a bare address string to `lookup`, including
+  for IPv4-mapped inputs. Omit surrounding brackets and any `%` zone suffix.
+  Some SDK parsers accept these forms and others reject them. The
+  [offline helper](examples/python/) follows the stricter
+  [policy 1 contract](EXPORT_FORMATS.md#71-input-parsing).
 
 ## Tier B sources are untrusted input
 

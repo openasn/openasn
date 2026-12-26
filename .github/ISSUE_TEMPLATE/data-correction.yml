@@ -1,32 +1,30 @@
-name: Data correction
-description: An IP or ASN classifies wrong, or is missing from the dataset
-title: "[data] AS or IP — wrong verdict"
+name: Public network correction
+description: Report a wrong or missing network label with public evidence
+title: "[data] AS number — label to review"
 labels: ["data-correction"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for correcting the data — this is the most valuable thing you can send us.
+        **This issue and its attachments are public.** Use an AS number and
+        public sources only. Leave out personal IPs, logs, customer records and
+        contact details. If the problem needs a specific IP, use the
+        [private correction form](https://openasn.com/corrections/new).
 
-        Two things before you file:
+        Check the source of the label. OpenASN derives routing origins from
+        RouteViews observations. Most network categories and roles come from
+        [ipverse/as-metadata](https://github.com/ipverse/as-metadata).
+        If a source has the wrong label, link the upstream report where possible.
 
-        * **A claim without a source URL is not data.** Every field marked required
-          below is required because a curator cannot act without it.
-        * **If the error is upstream's**, fixing it at the source helps everyone.
-          Most category/role data comes from
-          [ipverse/as-metadata](https://github.com/ipverse/as-metadata) (CC0) and most
-          prefix data from [sapics/ip-location-db](https://github.com/sapics/ip-location-db)
-          (PDDL). Open it there too, and tell us below.
-
-        If you already know the fix, a PR with one sourced override line is even
-        better — see [CONTRIBUTING.md](https://github.com/openasn/openasn/blob/main/CONTRIBUTING.md).
+        You can also propose a sourced change following
+        [CONTRIBUTING.md](https://github.com/openasn/openasn/blob/main/CONTRIBUTING.md).
 
   - type: input
     id: target
     attributes:
-      label: IP address or ASN
-      description: The thing that classifies wrong. One per issue. An ASN if you know it, otherwise the IP.
-      placeholder: "AS9009  —  or  —  185.244.30.10"
+      label: Public AS number
+      description: One AS number per issue. Leave out IP addresses.
+      placeholder: "AS15169"
     validations:
       required: true
 
@@ -34,7 +32,7 @@ body:
     id: current
     attributes:
       label: Current verdict
-      description: What OpenASN says today. Check with your client, or `rake 'lookup[IP]'` in the pipeline repo.
+      description: Check your client or the OpenASN website and choose the label you see.
       options:
         - residential_isp
         - mobile
@@ -49,6 +47,7 @@ body:
         - cgnat
         - private
         - unknown
+        - Other or missing metadata
         - (not in the dataset at all)
     validations:
       required: true
@@ -58,8 +57,8 @@ body:
     attributes:
       label: Expected verdict
       description: >-
-        What it should be. The enum is closed and append-only — if none of these fits,
-        say so in the notes rather than picking the nearest one.
+        Choose the label the evidence supports. For a missing name, country or other
+        metadata issue, use the final option and describe the correction in the notes.
       options:
         - residential_isp
         - mobile
@@ -74,6 +73,7 @@ body:
         - cgnat
         - private
         - unknown
+        - Other or missing metadata
     validations:
       required: true
 
@@ -82,13 +82,12 @@ body:
     attributes:
       label: Evidence URL(s)
       description: >-
-        A page anyone can open and check: the operator's own site, RDAP/whois for the
-        ASN, the vendor's published egress list, a regulator's register, the upstream
-        record that is wrong. "I run this network" and "everybody knows" are not
-        sources — if you do run it, link something public that shows it.
+        Link a page anyone can check, such as the operator’s own site or a published
+        egress list. Include a short explanation of how it supports your claim.
+        Names and countries require first-party or eligible open sources.
+        Omit private ticket links and access tokens.
       placeholder: |
-        https://www.example-isp.com/about — "we serve 2.1 million residential subscribers"
-        https://rdap.db.ripe.net/autnum/9009
+        https://example.com/network — the operator lists the network it runs here.
     validations:
       required: true
 
@@ -96,7 +95,7 @@ body:
     id: date_checked
     attributes:
       label: Date checked
-      description: When you opened those URLs (YYYY-MM-DD). Sources move; a curator needs to know how fresh this is.
+      description: When you checked the evidence (YYYY-MM-DD).
       placeholder: "2026-09-12"
     validations:
       required: true
@@ -106,13 +105,12 @@ body:
     attributes:
       label: Was upstream notified?
       description: >-
-        If the wrong fact lives in ipverse/as-metadata or sapics/ip-location-db, it
-        should be fixed there as well as here. Link the upstream issue in the notes.
+        Link a public upstream issue in the notes if you reported one.
       options:
-        - "Yes — upstream issue/PR opened (link it in the notes below)"
-        - "No — the error is not upstream's (upstream is right; OpenASN's own layer is wrong)"
-        - "No — not yet / I'd like a maintainer to do it"
-        - "Not sure which upstream owns this"
+        - "Yes, I reported it upstream"
+        - "No, the error is in OpenASN"
+        - "No, I haven’t reported it upstream"
+        - "Unsure which source is responsible"
     validations:
       required: true
 
@@ -121,9 +119,8 @@ body:
     attributes:
       label: Dataset build and client
       description: >-
-        Optional but useful — the `build_id` from `manifest.json` (or your release tag)
-        and which client you used. Rules out "already fixed, you have stale bytes".
-      placeholder: "v2026.07.05, openasn Ruby gem 0.3.1"
+        Include the build_id or release tag and the client version, if available.
+      placeholder: "v2026.12.20, openasn Ruby gem 0.3.1"
     validations:
       required: false
 
@@ -132,9 +129,8 @@ body:
     attributes:
       label: Anything else
       description: >-
-        Upstream issue links, why this is a hard case, whether the ASN is mixed-use,
-        how many users are behind it. Mixed-use networks legitimately stay `unknown` —
-        if you are arguing against that, this is the place.
+        Include public sources or relevant context, such as a mixed-use network.
+        Keep IPs and identifying details out of the notes.
     validations:
       required: false
 

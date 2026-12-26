@@ -5,6 +5,8 @@
 
 # OS / editor noise
 .DS_Store
+__pycache__/
+/examples/python/snapshot/
 *.swp
 .idea/
 .vscode/

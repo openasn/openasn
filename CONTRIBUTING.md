@@ -94,22 +94,22 @@ reviewer's job is to try to break your line (same-name lookalike? mixed-use
 org? is this really *dedicated* mobile?). That is not distrust, it is the
 process that keeps the file worth citing.
 
-Not sure enough to write a line? Open a
-[data correction issue](.github/ISSUE_TEMPLATE/data-correction.yml) with the
-evidence and let a curator decide. A well-evidenced issue is more useful than a
-guessed override.
+For a public network correction, [open an issue](https://github.com/openasn/openasn/issues/new?template=data-correction.yml)
+with an AS number and public evidence. GitHub issues and attachments are public.
+Omit personal IPs, traffic logs, customer records and contact details. If the
+problem requires an individual IP address, use the
+[private correction form](https://openasn.com/corrections/new).
 
 ---
 
 ## Upstream first
 
 Most category and role data comes from [ipverse/as-metadata](https://github.com/ipverse/as-metadata)
-(CC0) and most prefix data from [sapics/ip-location-db](https://github.com/sapics/ip-location-db)
-(PDDL). **When the error is genuinely upstream's, fix it upstream** — open the
-PR or issue against `ipverse/as-metadata` first, then, if the fix will take time
-to land or upstream declines, file the local override here and link the upstream
-issue in the `src:` comment or PR description. Fixing data at the source helps
-every consumer of that dataset, not just us, and it keeps our override files
+(CC0). OpenASN derives the IP to ASN mapping from RouteViews observations
+([source decisions](DECISIONS.md)). For a source error, report the issue
+upstream first. If the fix will take time or the source declines, file a
+sourced override here and link the public upstream issue in the PR.
+Fixing the source helps all its consumers and keeps local overrides
 small enough to review by hand. `corrections.yml` says the same thing in its own
 header: "Where the correction is genuinely upstream's bug, ALSO open a PR/issue
 against https://github.com/ipverse/as-metadata — fixing it at the source helps
@@ -248,7 +248,7 @@ When you are unsure, leave it out, or write a `corrections.yml` entry that yield
 ## Reporting something other than a data error
 
 - **A wrong verdict, a missing ASN, a stale provider range** → the
-  [data correction issue template](.github/ISSUE_TEMPLATE/data-correction.yml).
+  [public network correction form](https://github.com/openasn/openasn/issues/new?template=data-correction.yml).
 - **A security problem** (in the workflows, the lint script, a client, or the
   release/supply chain) → [SECURITY.md](SECURITY.md). Data errors are not
   security vulnerabilities.

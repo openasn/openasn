@@ -28,3 +28,9 @@ jobs:
 
       - name: Validate the export contract and conformance fixtures
         run: ruby scripts/lint_export_contract.rb
+
+      # Use the runner's standard library. The policy tests create a tiny
+      # synthetic database and never download a release or install packages.
+      - name: Check the offline example against the lookup policy
+        working-directory: examples/python
+        run: python3 -m unittest -v test_offline_lookup.Synthetic

@@ -13,7 +13,7 @@ This repository holds the dataset: the curated override files, the format specif
 | Call a JSON API without a key | [Developer guide](https://openasn.com/developers). The shared limit is 60 requests per minute per public IP |
 | Download the files with their checksums | [openasn.com/data](https://openasn.com/data) or the [`latest` release](https://github.com/openasn/openasn/releases/tag/latest) |
 | Run lookups locally in Ruby | [Ruby guide](https://openasn.com/developers#ruby) and [`openasn/openasn-ruby`](https://github.com/openasn/openasn-ruby) |
-| Run lookups locally in Python or Node.js | SQLite recipes for [Python](https://openasn.com/developers#python) and [Node.js](https://openasn.com/developers#javascript) |
+| Run lookups locally in Python or Node.js | [Python file for IPv4, IPv6 and lists](examples/python/) or the [Node.js SQLite recipe](https://openasn.com/developers#javascript) |
 | Understand how a label is decided | [Methodology](https://openasn.com/methodology) and [Verdict taxonomy](#verdict-taxonomy) below |
 | Read what the data shows | [Reports](https://openasn.com/reports) |
 | Report a wrong result | [openasn.com/corrections/new](https://openasn.com/corrections/new) |
@@ -69,7 +69,7 @@ This query reads the core dataset only. Private and other special addresses are 
 | Language | How | Status on 2026-12-26 |
 |---|---|---|
 | Ruby | `gem "openasn"` from RubyGems, or the source revision [openasn.com](https://openasn.com/developers#ruby) runs | RubyGems has 0.3.1. Newer features such as `OpenASN.explain` are in the source repository only. See the [client README](https://github.com/openasn/openasn-ruby#readme) |
-| Python | The SQLite export with the standard library `sqlite3` module ([recipe](https://openasn.com/developers#python)) | No OpenASN package is published on PyPI |
+| Python | [One offline script](examples/python/) using the standard library, including `sqlite3` ([query walkthrough](https://openasn.com/developers#python)) | No OpenASN package is published on PyPI |
 | JavaScript / TypeScript | The SQLite export with the built-in `node:sqlite` module, Node.js 24 or later ([recipe](https://openasn.com/developers#javascript)) | No OpenASN package is published on npm |
 | Any other language | The SQLite, CSV or MMDB export, or the native format in [FORMAT.md](FORMAT.md) | New clients are welcome |
 
@@ -146,7 +146,7 @@ Three things that are easy to get wrong here, and that the conformance fixtures 
 - **`vpn_range` and `datacenter_range` are range overlays, independent of the ASN-level `vpn_provider` and `hosting_extra` bits.** An address can be `vpn` with `vpn_provider = 0`, and `hosting` with `hosting_extra = 0`. The bits are corroborating evidence, not the verdict. `core_verdict` is the verdict and `core_sources` says which rule won.
 - **`bad_asn` is a hosting signal, never an abuse score.** It means the ASN is on a public list of hosting, cloud and colocation networks. As the row above shows, it is often set on entirely ordinary infrastructure. It must not be shown to a person as "bad" or "malicious".
 
-Special addresses (RFC 1918, CGNAT, loopback, link-local, multicast, reserved) are deliberately **not rows**. They are answered by lookup policy 1 before the database is consulted, which is why a consumer needs the small helper described in [EXPORT_FORMATS.md](EXPORT_FORMATS.md) (section 7) and not a bare `SELECT`. The query above returns no row for `10.0.0.1`, and that must not be read as "unknown network". Runnable Python and Node.js versions of this query are in the [developer guide](https://openasn.com/developers#python).
+For an end-to-end lookup, use the [Python example](examples/python/). It verifies the download, handles both families, applies [lookup policy 1](EXPORT_FORMATS.md#72-special-ranges) before querying and separates a missing route from a matched row without an ASN. A bare `SELECT` can miss that distinction. For instance, `10.0.0.1` gets `private` even though the query returns no row. The [developer guide](https://openasn.com/developers#python) also has Python and Node.js query examples.
 
 ## Verdict taxonomy
 

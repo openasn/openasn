@@ -79,13 +79,13 @@ A client must return the same verdict for the same IP on the same bytes. That co
 
 ## What you get
 
-Every published build is one set of files on the [`latest` release](https://github.com/openasn/openasn/releases/tag/latest). The sizes and counts below are from `2026-12-26T09:59:02Z` (405,574 IPv4 and 96,246 IPv6 ranges).
+Every published build is one set of files on the [`latest` release](https://github.com/openasn/openasn/releases/tag/latest). The size examples below come from `2026-12-26T09:59:02Z`. For exact counts, read `manifest.json` from the same build as your files.
 
 | File | What it is |
 |---|---|
 | `openasn-ipv4.bin` / `openasn-ipv6.bin` | Packed native artifacts, about 6 MB and 3.7 MB: the IP to ASN backbone with category, role and flag bits, plus VPN and data center range overlays. Byte spec: [FORMAT.md](FORMAT.md) |
-| `openasn-orgs.bin` | Optional sidecar: ASN to organization name ("OORG", same byte spec). CC0 names only, from our sourced overrides and Wikidata (3,232 names). Clients work without it, and `as_org` is nil until it is downloaded |
-| `asn-categories.csv` | One row per routed ASN, and per other ASN we hold a field for: org, country, category, network role and OpenASN flags (CC0, 120,744 rows). Unrouted ASNs with nothing to say have no row (see [FORMAT.md](FORMAT.md)). `org` and `country` are filled where we hold a CC0 value and empty otherwise. `country` is the ISO code of where the ASN's operator is based, not the registry country (see [D-SRC-2](DECISIONS.md)) |
+| `openasn-orgs.bin` | Optional sidecar: ASN to organization name ("OORG", same byte spec). CC0 names only, from our sourced overrides and Wikidata. Clients work without it, and `as_org` is nil until it is downloaded |
+| `asn-categories.csv` | One row per routed ASN, and per other ASN we hold a field for: org, country, category, network role and OpenASN flags (CC0). Unrouted ASNs with nothing to say have no row (see [FORMAT.md](FORMAT.md)). `org` and `country` are filled where we hold a CC0 value and empty otherwise. `country` is the ISO code of where the ASN's operator is based, not the registry country (see [D-SRC-2](DECISIONS.md)) |
 | `openasn.sqlite.gz` | The same Tier A core as one SQLite database (about 7.3 MB, 45 MB unpacked): one predecessor query per lookup, classification already applied. Spec: [EXPORT_FORMATS.md](EXPORT_FORMATS.md) |
 | `openasn.csv.gz` | The same records as a range CSV (about 5.4 MB, 53 MB unpacked), one row per maximal interval |
 | `openasn.mmdb` | The same records as an MMDB file (about 13 MB, uncompressed) for any generic MMDB reader |
@@ -114,7 +114,7 @@ The Tier A core is also specified as three portable representations, for consume
 | Local SQL from any language with a SQLite driver | SQLite (`openasn.sqlite.gz`) |
 | An existing generic MMDB reader | MMDB (`openasn.mmdb`) |
 | Import to a warehouse or custom storage, comparing ranges between builds | Range CSV (`openasn.csv.gz`) |
-| All ASNs, including those without observed routes | ASN catalog CSV (`asn-categories.csv`) |
+| Every routed ASN, plus unrouted ASNs with at least one published field | ASN catalog CSV (`asn-categories.csv`) |
 
 Every portable export is a projection of the same build: same inputs, same build id, same Tier A scope. None of them carries Tier B evidence, so a `core_verdict` never says `tor_exit` or `relay`. Those still come from the `fetch-manifest.json` recipe a client executes itself.
 

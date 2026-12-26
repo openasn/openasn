@@ -62,6 +62,12 @@ The `src:` comment is not decoration — it is the file's whole value. A reviewe
 must be able to judge the line in seconds: which org, why this class, where it
 says so, when you looked. One ASN per line, one topic per PR.
 
+Use public AS numbers in every list, including names, countries and
+corrections. The [IANA table](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml)
+identifies numbers set aside for private use, documentation and other special
+purposes. A number that passes lint still needs evidence linking it to the
+operator.
+
 For category/role errors that no flag file fits, use `data/overrides/corrections.yml`
 instead (schema in that file's header — `category`, optional `network_role`,
 `reason`, `source_url`, `date`, all required except `network_role`).

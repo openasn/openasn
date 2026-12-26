@@ -160,6 +160,18 @@ rows exist, not what a row means, and no binary byte changes, so it needed
 no `format_version` bump. A reader that looks up an ASN and finds no row
 should treat it as "nothing known", exactly as it treats an empty cell.
 
+The assignment feed is one source of fields. Its absence cannot suppress
+an observed origin or a value from another source. The catalog and the
+organization sidecar exclude AS0, AS23456 (AS_TRANS), AS64496–AS131071
+and AS4200000000–AS4294967295. See the [IANA AS number table](https://www.iana.org/assignments/as-numbers/as-numbers.xhtml).
+
+**Reading older builds.** The `2026-12-26T10:52:06Z` CSV missed four
+observed origins and some enriched ASNs that were absent from the
+assignment feed. Its sidecar also included two private-use numbers.
+When replaying those files, use the native address tables for routes,
+ignore special-use numbers and allow for missing CSV rows. The correction
+preserves the CSV header and the binary layout.
+
 ## Integrity
 
 `manifest.json` in every release carries the SHA-256, byte size, and record

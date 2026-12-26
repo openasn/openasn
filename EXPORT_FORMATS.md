@@ -346,7 +346,7 @@ below is mandatory for schema 1 revision 0.
 | `working_tree_dirty` | `true` when a relevant input tree had uncommitted changes, otherwise `false` |
 | `exporter_version` | Exporter code release marker, `1.0.0` initially. Not a data date. |
 | `producer` | JSON object: the Ruby, Python, SQLite engine, and writer/Go versions actually used, or null where a component was not enabled |
-| `sources` | JSON array identical in meaning and order to the manifest's sources, including null fetch timestamps where unknown |
+| `sources` | The same ordered JSON array as `manifest.json` → `sources`, including any [source checks](FORMAT.md#source-checks) and null timestamps |
 | `license` | `CC0-1.0`, OpenASN's contribution and output contract. Upstream attribution notices are still retained. |
 | `attribution` | The exact UTF-8 bytes of the same build's `ATTRIBUTION.md` |
 
@@ -360,7 +360,9 @@ worth trusting:
   production publication requires clean relevant tracked inputs.
 - The build timestamp is never substituted for an upstream `fetched_at`.
   Inputs can be cached, so a new build id on its own guarantees nothing about
-  upstream freshness.
+  upstream freshness. When present, `checked_at`, `cache_status` and `inputs`
+  travel together inside the existing source objects. Older releases omit
+  them. These additions do not change the SQLite columns or row semantics.
 - The metadata contains no hash of the file it lives in and no copy of the
   release manifest. Both would be circular. The manifest is the outer
   envelope and hashes the export, not the other way round.
@@ -728,7 +730,8 @@ The numbers above illustrate the shape and are not fixed expectations.
 - `records` and `records_by_family` always count coalesced effective
   intervals, in every format including MMDB. They are never MMDB prefixes,
   tree nodes, unique payloads, physical CSV lines, or input base ranges.
-- Top-level `build_id` and `sources` are unchanged. A top-level
+- Top-level `build_id` and `sources` describe the same build across all
+  formats. Source objects can gain optional fields. A top-level
   `export_producer` object carries exporter and tool versions, and
   `stats.export_counts` carries export metrics. `stats.layer_counts` continues
   to count native input layers, not effective rows.

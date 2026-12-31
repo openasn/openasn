@@ -508,3 +508,110 @@
   reason: "RIPE registers AS29492 (EIDSIVA-ASN) to EIDSIVA DIGITAL AS; 95.169.32.0/20 is netname EIDSIVA 'Broadband Access' and sampled rDNS is ip-N.eidsiva.net. eidsiva.no sells fibre and TV to homes ('Få lynrask fiber og TV hjemme'). APNIC measures 11.7k end users. Upstream moved it from isp/access_provider to hosting after 2026-10-18. It also sells dark fibre between data centres, which does not make its subscriber space hosting. category=hosting is wrong."
   source_url: "https://rdap.db.ripe.net/ip/95.169.32.0"
   date: 2026-12-12
+
+# Category corrections reported to ipverse.
+# https://github.com/ipverse/feedback/discussions/20#discussioncomment-20928169
+# The evidence concerns the primary function of each ASN. Routing roles
+# and independent infrastructure signals (x4b_dc and bad_asn) still apply.
+
+35540:
+  category: isp
+  reason: "RIPE identifies AS35540 as OVH-TELECOM, and OVH lists this network as an ISP in PeeringDB. This correction is limited to AS35540."
+  source_url: "https://www.peeringdb.com/net/22598"
+  date: 2026-12-31
+
+37472:
+  category: isp
+  reason: "AFRINIC registers AS37472 to Nigerian Communications Satellite, whose NigComSat-1R service provides satellite broadband access."
+  source_url: "https://www.nigcomsat.gov.ng/services/broadband"
+  date: 2026-12-31
+
+132225:
+  category: isp
+  reason: "APNIC identifies AS132225 as China Telecom's Qinghai 5G network, a regional mobile access network."
+  source_url: "https://rdap.apnic.net/autnum/132225"
+  date: 2026-12-31
+
+37714:
+  category: isp
+  reason: "Bitflux Communications operates a wireless access network in Nigeria and identifies AS37714 as an ISP in PeeringDB."
+  source_url: "https://www.peeringdb.com/asn/37714"
+  date: 2026-12-31
+
+394330:
+  category: isp
+  reason: "ARIN identifies AS394330 as GIGFIRE, registered to LTD Broadband. GigFire offers fibre and fixed wireless internet access to homes."
+  source_url: "https://gigfire.com/faq"
+  date: 2026-12-31
+
+263032:
+  category: isp
+  reason: "LACNIC registers AS263032 to Vero S.A., which sells residential fibre broadband in Brazil."
+  source_url: "https://verointernet.com.br/"
+  date: 2026-12-31
+
+37269:
+  category: isp
+  reason: "AFRINIC registers AS37269 to Information Connectivity Solutions, a Nigerian provider of broadband infrastructure and connectivity services."
+  source_url: "https://ic-sol.net/about.php"
+  date: 2026-12-31
+
+37230:
+  category: isp
+  reason: "Swifttalk, the AFRINIC registrant of AS37230, provides internet access across Nigeria over several last-mile technologies."
+  source_url: "https://www.swifttalk.net/internet-services"
+  date: 2026-12-31
+
+199847:
+  category: isp
+  reason: "RIPE registers AS199847 to Aria Net in Croatia. The operator identifies this ASN as an internet access network in PeeringDB."
+  source_url: "https://www.peeringdb.com/asn/199847"
+  date: 2026-12-31
+
+37170:
+  category: education_research
+  reason: "AFRINIC assigns AS37170 to the University of Lagos, a Nigerian teaching and research university."
+  source_url: "https://rdap.afrinic.net/rdap/autnum/37170"
+  date: 2026-12-31
+
+327705:
+  category: education_research
+  reason: "AFRINIC identifies the Federal University of Technology, Akure (FUTA) as the holder of AS327705."
+  source_url: "https://rdap.afrinic.net/rdap/autnum/327705"
+  date: 2026-12-31
+
+327942:
+  category: education_research
+  reason: "AFRINIC registers AS327942 to Landmark University in Omu-Aran, Nigeria."
+  source_url: "https://rdap.afrinic.net/rdap/autnum/327942"
+  date: 2026-12-31
+
+30152:
+  category: government_admin
+  reason: "ARIN registers AS30152 to the Pala Band of Mission Indians, whose IT department serves the tribal government and its departments."
+  source_url: "https://www.palatribe.com/pala-it-department/"
+  date: 2026-12-31
+
+395978:
+  category: business
+  reason: "ARIN registers AS395978 to the Santa Clara Valley Water District's public facilities financing corporation. ipverse classifies water districts as business."
+  source_url: "https://github.com/ipverse/feedback/discussions/20#discussioncomment-20941803"
+  date: 2026-12-31
+
+202836:
+  category: government_admin
+  reason: "RIPE registers AS202836 to the municipality of La Valette-du-Var in France."
+  source_url: "https://rdap.db.ripe.net/autnum/202836"
+  date: 2026-12-31
+
+327784:
+  category: business
+  reason: "AFRINIC identifies the registrant of AS327784 as Fidelity Bank Plc, a Nigerian commercial bank."
+  source_url: "https://rdap.afrinic.net/rdap/autnum/327784"
+  date: 2026-12-31
+
+53918:
+  category: business
+  reason: "ARIN registers AS53918 to Host Hotels & Resorts, L.P. The group's primary business is owning hotel real estate."
+  source_url: "https://www.hosthotels.com/Our-Company/Company-Overview"
+  date: 2026-12-31
